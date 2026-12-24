@@ -6,6 +6,13 @@
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="theme-color" content="#151c2b">
 <title>Weekend Update Jokes</title>
+<meta name="description" content="Nine tap-to-reveal jokes by Jack.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Weekend Update Jokes">
+<meta property="og:description" content="Nine tap-to-reveal jokes by Jack.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Weekend Update Jokes">
+<meta name="twitter:description" content="Nine tap-to-reveal jokes by Jack.">
 <style>
 :root{color-scheme:light;--ink:#182235;--muted:#59657a;--navy:#151c2b;--accent:#2253a0;--paper:#f6f7f9;--line:#dbe0e9;--picture-width:70%}
 *{box-sizing:border-box}
@@ -34,90 +41,96 @@ details[open]>.reveal::after{content:"−"}
   <h2 class="headline">A Japanese study finds people in monogamous relationships are twice as likely to be attracted to anime characters.</h2>
   <details>
     <summary class="reveal">Punchline</summary>
-    <div class="answer">
-      <p>“Come get yo bitch” said Pikachu</p>
-      <img src="pika.gif" alt="Pikachu" loading="lazy">
-    </div>
+    <div class="answer" data-answer="0"></div>
   </details>
 </article>
 <article class="joke">
   <h2 class="headline">Scientists at Stanford have discovered a worm that can delete up to 61% of its own DNA.</h2>
   <details>
     <summary class="reveal">Punchline</summary>
-    <div class="answer">
-      <p>“Not with the good towels!” pleaded the worm’s wife</p>
-    </div>
+    <div class="answer" data-answer="1"></div>
   </details>
 </article>
 <article class="joke">
   <h2 class="headline">An Ohio family is making headlines after successfully getting their slinky down 53 consecutive stairs in one continuous motion.</h2>
   <details>
     <summary class="reveal">Punchline</summary>
-    <div class="answer">
-      <p>They were subsequently charged with animal abuse following the death of their dog, Slinky.</p>
-    </div>
+    <div class="answer" data-answer="2"></div>
   </details>
 </article>
 <article class="joke">
   <h2 class="headline">A study of 38,000 songs found that musicians' lyrics become less emotional as their careers advance.</h2>
   <details>
     <summary class="reveal">Punchline</summary>
-    <div class="answer">
-      <p>The study comes as Taylor Swift hits No. 1 with her new single, “La La La Snail Farts? Lmao Idk.”</p>
-    </div>
+    <div class="answer" data-answer="3"></div>
   </details>
 </article>
 <article class="joke">
   <h2 class="headline">This December alone, Americans have received over 4.2 billion scam calls.</h2>
   <details>
     <summary class="reveal">Punchline</summary>
-    <div class="answer">
-      <p>“I honestly don’t even pick up anymore” said a local New Jersey baby</p>
-      <img src="annoyed-baby.webp" alt="An annoyed baby beside a toy telephone" loading="lazy">
-    </div>
+    <div class="answer" data-answer="4"></div>
   </details>
 </article>
 <article class="joke">
   <h2 class="headline">Researchers found that some men report having larger penises after their masculinity is questioned.</h2>
   <details>
     <summary class="reveal">Punchline</summary>
-    <div class="answer">
-      <p>Which is why I refuse to learn how to change a tire.</p>
-    </div>
+    <div class="answer" data-answer="5"></div>
   </details>
 </article>
 <article class="joke">
   <h2 class="headline">A pregnant woman in Nevada broke a state record this week, wrapping over 300 Christmas presents including 40 for her husband-</h2>
   <details>
     <summary class="reveal">Punchline</summary>
-    <div class="answer">
-      <p>-who plans to swing by Target at 6pm on Christmas Eve.</p>
-    </div>
+    <div class="answer" data-answer="6"></div>
   </details>
 </article>
 <article class="joke">
   <h2 class="headline">A local museum has reported the theft of its prized prehistoric walrus penis bone.</h2>
   <details>
     <summary class="reveal">Punchline</summary>
-    <div class="answer">
-      <p>In unrelated news, a local tour guide has been hospitalized with a case of severe anal prolapse.</p>
-    </div>
+    <div class="answer" data-answer="7"></div>
   </details>
 </article>
 <article class="joke">
   <h2 class="headline">Xerox is replacing QR codes on packaging in Britain after discovering that they redirected users to a pornography website.</h2>
   <details>
     <summary class="reveal">Punchline</summary>
-    <div class="answer">
-      <p>The URL mix-up was particularly disappointing for fans of the video “Extra Thick Premium White, Rough Finish”</p>
-    </div>
+    <div class="answer" data-answer="8"></div>
   </details>
 </article>
 </main>
 <script>
-// Reset even if the browser restores a previously visited page from history.
-function resetPunchlines(){document.querySelectorAll("details[open]").forEach(function(el){el.open=false;});}
-resetPunchlines();window.addEventListener("pageshow",resetPunchlines);
+"use strict";
+// The initial HTML contains only the setups. Answers and images are inserted on demand.
+const answers=[{"punch":"“Come get yo bitch” said Pikachu","src":"pika.gif","alt":"Pikachu"},{"punch":"“Not with the good towels!” pleaded the worm’s wife"},{"punch":"They were subsequently charged with animal abuse following the death of their dog, Slinky."},{"punch":"The study comes as Taylor Swift hits No. 1 with her new single, “La La La Snail Farts? Lmao Idk.”"},{"punch":"“I honestly don’t even pick up anymore” said a local New Jersey baby","src":"annoyed-baby.webp","alt":"An annoyed baby beside a toy telephone"},{"punch":"Which is why I refuse to learn how to change a tire."},{"punch":"-who plans to swing by Target at 6pm on Christmas Eve."},{"punch":"In unrelated news, a local tour guide has been hospitalized with a case of severe anal prolapse."},{"punch":"The URL mix-up was particularly disappointing for fans of the video “Extra Thick Premium White, Rough Finish”"}];
+function resetPunchlines(){
+  document.querySelectorAll("details").forEach(function(el){
+    el.open=false;
+    const box=el.querySelector("[data-answer]");
+    box.replaceChildren();
+  });
+}
+document.querySelectorAll("details").forEach(function(el){
+  el.addEventListener("toggle",function(){
+    if(!el.open)return;
+    const box=el.querySelector("[data-answer]");
+    if(box.childNodes.length)return;
+    const answer=answers[Number(box.dataset.answer)];
+    const p=document.createElement("p");
+    p.textContent=answer.punch;
+    box.append(p);
+    if(answer.src){
+      const img=document.createElement("img");
+      img.src=answer.src;
+      img.alt=answer.alt;
+      box.append(img);
+    }
+  });
+});
+resetPunchlines();
+window.addEventListener("pageshow",resetPunchlines);
 </script>
 </body>
 </html>
